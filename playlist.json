@@ -1,0 +1,49 @@
+{
+  "music": [
+    {
+      "title": "Coffee",
+      "artist": "Miguel",
+      "ytId": "9Z55sZ2oVY4"
+    },
+    {
+      "title": "Die With a Smile",
+      "artist": "Lady Gaga ft. Bruno Mars",
+      "ytId": "kPa7bsKwL-c"
+    },
+    {
+      "title": "Obsessed",
+      "artist": "Mariah Carey",
+      "ytId": "H1Yt0xJKDY8"
+    },
+    {
+      "title": "Adorn",
+      "artist": "Miguel",
+      "ytId": "8dM5QYdTo08"
+    },
+    {
+      "title": "No Pole",
+      "artist": "Don Toliver",
+      "ytId": "fCeiUX59_FM"
+    },
+    {
+      "title": "About You",
+      "artist": "The 1975",
+      "ytId": "tGv7CUutzqU"
+    },
+    {
+      "title": "Just the Way You Are",
+      "artist": "Bruno Mars",
+      "ytId": "LjhCEhWiKXk"
+    },
+    {
+      "title": "My Love Mine All Mine",
+      "artist": "Mitski",
+      "ytId": "CwGbMYLjIpQ"
+    },
+    {
+      "title": "Swim",
+      "artist": "Chase Atlantic",
+      "ytId": "mC9v5FaLt84"
+    }
+  ]
+}
