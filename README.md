@@ -33,4 +33,4 @@ The repository includes local logos, photos, playlist metadata, and promotional 
 
 ## Prompts
 
-The project maintenance prompt is in [PROMPT.md](./PROMPT.md). Browse the separate [Ruger's Prompt Library](https://github.com/RugerDiv/ruger-prompt-library) for software, academic-writing, and marketing prompts.
+The project maintenance prompt is in [PROMPT.md](./PROMPT.md). Browse the [Ruger Prompt Collections index](https://github.com/RugerDiv/ruger-prompts-index) for focused software, academic-writing, productivity, chess, and marketing repositories.
