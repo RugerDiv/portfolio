@@ -4,30 +4,31 @@
 
 # Ruger Flores — Personal Portfolio
 
-**Three.js WebGL interactive portfolio styled in Black Hole Liquid Glass, showcasing shipped web studios, native Rust/Android tools, and infrastructure notes.**
+**Interactive Three.js WebGL portfolio with a 3D Project Coverflow Deck, Intro Cinema, Black Hole Player showcase, interactive tech arcade, and 13 live visual themes.**
 
-[![Live Site](https://img.shields.io/badge/Live_Site-webnirugerto.netlify.app-ff453a?style=for-the-badge&labelColor=09070a)](https://webnirugerto.netlify.app/)
-[![Themes](https://img.shields.io/badge/14_Themes-WebGL_%2B_Liquid_Glass-f5f5f7?style=for-the-badge&labelColor=09070a)](#features)
-[![Zero Build](https://img.shields.io/badge/Static_HTML-No_Build_Step-34d399?style=for-the-badge&labelColor=09070a)](#run-locally)
+[![Live Site](https://img.shields.io/badge/Live_Site-webnirugerto.netlify.app-00f5c3?style=for-the-badge&labelColor=07070b)](https://webnirugerto.netlify.app/)
+[![Themes](https://img.shields.io/badge/13_Themes-Three.js_%2B_WebGL-c084fc?style=for-the-badge&labelColor=07070b)](#features)
+[![Zero Build](https://img.shields.io/badge/Static_HTML-No_Build_Step-34d399?style=for-the-badge&labelColor=07070b)](#run-locally)
 
 <br>
 
-<img src="./docs/images/hero-desktop.png" alt="Ruger Flores Portfolio Hero in Black Hole Liquid Glass" width="100%">
+<img src="./docs/images/hero-desktop.png" alt="Ruger Flores Portfolio Hero" width="100%">
 
 </div>
 
 ---
 
-## Shipped Work Gallery
+## 3D Coverflow & Shipped Studios
 
-<img src="./docs/images/projects-grid.png" alt="Shipped Web Studios Showcase Grid featuring Black Hole Player and FileSqueeze Studio" width="100%">
+<img src="./docs/images/projects-grid.png" alt="3D Coverflow Deck featuring Black Hole Player, File Converter Studio, and FileSqueeze Studio" width="100%">
 
 | Project | Stack | Live Link |
 | :--- | :--- | :--- |
 | **[Black Hole Player](https://blackholeplayer.netlify.app/)** | Rust, Tauri, Android NDK, Swift, Cloudflare Workers | [blackholeplayer.netlify.app](https://blackholeplayer.netlify.app/) |
+| **File Converter Studio** | JS, WASM, PDF.js, FFmpeg | [file-converter-free.netlify.app](https://file-converter-free.netlify.app/) |
 | **[FileSqueeze Studio](https://github.com/RugerDiv/filesqueeze-studio)** | PDF.js, pdf-lib, JSZip, OpenXML | [file-squeezer-studio.netlify.app](https://file-squeezer-studio.netlify.app/) |
-| **[WebPeek Studio](https://github.com/RugerDiv/webpeek)** | IndexedDB, Microlink, Thum.io | [webpeek.netlify.app](https://webpeek.netlify.app/) |
 | **Qraft** | Canvas / SVG QR Studio | [qraft1.netlify.app](https://qraft1.netlify.app/) |
+| **[WebPeek Studio](https://github.com/RugerDiv/webpeek)** | IndexedDB, Microlink, Thum.io | [webpeek.netlify.app](https://webpeek.netlify.app/) |
 | **Gesture Recognition Beta** | JavaScript ML Hand Landmarks | [gesturermbeta.netlify.app](https://gesturermbeta.netlify.app/) |
 | **Dynamic STEM Dashboard** | React, CSS | [stem-11-b-dashboard.netlify.app](https://stem-11-b-dashboard.netlify.app/) |
 | **PVMIS Campus Portal** | HTML5, Tailwind CSS | [pvmisproject.netlify.app](https://pvmisproject.netlify.app/) |
@@ -36,9 +37,10 @@
 
 ## Features
 
-- **14 Live WebGL & Canvas Scenes**: Default *Black Hole* crimson accretion shader (`#ff453a`), plus Cosmic Rift, Firestone, Moon, Forest, Solaris, Crimson, Retro, Synthwave, Cyberpunk, Underwater, Ghost, and Matrix modes in the studio drawer.
-- **Liquid Glass Pill Chrome & Dual Portrait Look**: Switch portrait framing (`LOOK 01/02`), cycle fonts (`Plus Jakarta Sans`, `IBM Plex Sans`, `Space Grotesk`, `Roboto Mono`, `Lexend`), adjust cursor spark trails, brightness, and UI visibility.
-- **Built-In Audio & Location**: Integrated playlist bar (`playlist.json`) with iTunes Search preview audio, WebAudio effects (`Tone.js`), and interactive Alaminos, Laguna OpenStreetMap modal.
+- **3D Project Coverflow Deck + Filterable Grid**: Hover edges for continuous Coverflow glide, pull cards to focus, or switch cleanly to the Grid view.
+- **Intro Cinema & Dual Portrait Stage**: Animated intro overlay, interactive portrait look toggles, unfold card (`#theme-unfold-card`), and live studio drawer.
+- **13 Live WebGL & Canvas Scenes**: Dark, Cosmic Rift, Firestone, Moon, Forest, Solaris, Crimson, Retro, Synthwave, Cyberpunk, Underwater, Ghost, and Matrix themes paired with matching cursor trail effects.
+- **Interactive Tech Ticker Arcade & Audio Player**: Click ticker stack pills to launch the interactive lab modal (`#arcade-modal`), inspect GitHub repos (`#github`), and play music with `Tone.js` audio cues.
 
 ---
 
