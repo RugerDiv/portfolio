@@ -14,21 +14,21 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
     <style>
         :root {
-            --accent: #00f5c3;
-            --navy: #07070b;
-            --light-navy: #111118;
-            --slate-300: #f4f4f8;
-            --slate-400: #9a9cb0;
-            --slate-500: #616376;
+            --accent: #ff453a;
+            --navy: #050508;
+            --light-navy: #120c10;
+            --slate-300: #f5f5f7;
+            --slate-400: #a1a1aa;
+            --slate-500: #6b6b76;
             --font-poster: 'Syne', sans-serif;
             --font-serif: 'Instrument Serif', Georgia, serif;
             --font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
             --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-            --line: color-mix(in srgb, var(--slate-300) 11%, transparent);
-            --line-strong: color-mix(in srgb, var(--slate-300) 22%, transparent);
-            --panel: color-mix(in srgb, var(--light-navy) 88%, var(--navy));
-            --panel-solid: var(--light-navy);
-            --glass: color-mix(in srgb, var(--light-navy) 74%, transparent);
+            --line: rgba(255, 255, 255, 0.1);
+            --line-strong: rgba(255, 255, 255, 0.22);
+            --panel: rgba(18, 13, 16, 0.62);
+            --panel-solid: #110c0f;
+            --glass: rgba(16, 12, 15, 0.54);
             --ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
@@ -112,17 +112,21 @@
 
         .topbar {
             position: sticky;
-            top: 0;
+            top: 12px;
             z-index: 80;
+            width: min(1240px, calc(100% - 2rem));
+            margin: 12px auto 0;
+            border-radius: 9999px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
-            padding: 0.9rem clamp(1.25rem, 4vw, 3.25rem);
-            background: color-mix(in srgb, var(--navy) 72%, transparent);
-            backdrop-filter: blur(22px) saturate(1.4);
-            -webkit-backdrop-filter: blur(22px) saturate(1.4);
-            border-bottom: 1px solid var(--line);
+            padding: 0.68rem 1.35rem;
+            background: rgba(14, 11, 14, 0.6);
+            backdrop-filter: blur(28px) saturate(1.65);
+            -webkit-backdrop-filter: blur(28px) saturate(1.65);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.14);
         }
 
         .brand {
@@ -794,8 +798,11 @@
 
         .work-card {
             background: var(--panel);
+            backdrop-filter: blur(24px) saturate(1.5);
+            -webkit-backdrop-filter: blur(24px) saturate(1.5);
             border: 1px solid var(--line);
-            border-radius: 18px;
+            box-shadow: 0 22px 48px -26px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            border-radius: 22px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
@@ -842,6 +849,13 @@
             border-radius: 9999px;
             border: 1px solid rgba(255, 255, 255, 0.12);
         }
+
+        .stage-blackhole { background: radial-gradient(100% 85% at 50% 45%, #2a0a0d 0%, #090609 62%, #050508 100%); flex-direction: column; gap: 0.5rem; --bh-loop: 4.8s; }
+        .stage-blackhole .bh-ring { width: 112px; height: 112px; border-radius: 50%; border: 2px solid rgba(255, 69, 58, 0.55); box-shadow: 0 0 36px rgba(255, 69, 58, 0.35), inset 0 0 24px rgba(255, 69, 58, 0.28); display: flex; align-items: center; justify-content: center; animation: bhPulse var(--bh-loop) var(--ease) infinite; }
+        .stage-blackhole .bh-core { width: 58px; height: 58px; border-radius: 50%; background: #040407; border: 1.5px solid rgba(255, 105, 97, 0.7); box-shadow: 0 0 20px rgba(255, 69, 58, 0.5); }
+        .stage-blackhole .bh-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 18px; }
+        .stage-blackhole .bh-bar { width: 3px; height: 18px; border-radius: 2px; background: #ff453a; transform-origin: bottom; animation: dbBar 1.6s ease-in-out infinite; animation-delay: calc(var(--k, 0) * 140ms); }
+        @keyframes bhPulse { 0%, 100% { transform: scale(0.96); } 50% { transform: scale(1.06); } }
 
         .stage-filesqueeze { background: radial-gradient(110% 90% at 50% 40%, #0a1030 0%, #020617 68%); flex-direction: column; gap: 1rem; --fs-loop: 5.2s; }
         .stage-filesqueeze .fs-rows { overflow: hidden; }
@@ -1387,7 +1401,7 @@
                     <div class="poster-portrait-vignette" aria-hidden="true"></div>
                     <div class="poster-portrait-tag">
                         <span class="portrait-serif">Portfolio</span>
-                        <button id="portrait-theme-cycle" class="portrait-sub" type="button" title="Click to switch theme">DARK · 01/13</button>
+                        <button id="portrait-theme-cycle" class="portrait-sub" type="button" title="Click to switch theme">BLACK HOLE · 01/14</button>
                     </div>
                 </div>
                 <span class="poster-outline" aria-hidden="true">RUGER</span>
@@ -1430,7 +1444,7 @@
 
         <div class="metrics-band" aria-label="Shipped work counts">
             <div class="metric-cell">
-                <div class="metric-num">07<span>+</span></div>
+                <div class="metric-num">08<span>+</span></div>
                 <div class="metric-label">LIVE WEB APPS</div>
             </div>
             <div class="metric-cell">
@@ -1478,7 +1492,7 @@
                         <h2 class="ed-title">Shipped <em>web studios</em></h2>
                     </div>
                     <div class="filter-row" role="tablist" aria-label="Filter projects">
-                        <button class="filter-pill active" type="button" data-filter="all">ALL (7)</button>
+                        <button class="filter-pill active" type="button" data-filter="all">ALL (8)</button>
                         <button class="filter-pill" type="button" data-filter="studios">STUDIOS</button>
                         <button class="filter-pill" type="button" data-filter="interactive">ML &amp; NET</button>
                         <button class="filter-pill" type="button" data-filter="academic">CAMPUS</button>
@@ -1486,9 +1500,31 @@
                 </div>
 
                 <div class="showcase-grid">
-                    <article class="work-card col-7" data-category="studios">
-                        <a href="https://file-squeezer-studio.netlify.app/" target="_blank" rel="noreferrer" class="work-stage stage-filesqueeze" aria-label="Open FileSqueeze Studio">
+                    <article class="work-card col-6" data-category="studios">
+                        <a href="https://blackholeplayer.netlify.app/" target="_blank" rel="noreferrer" class="work-stage stage-blackhole" aria-label="Open Black Hole Player">
                             <span class="stage-idx">01</span>
+                            <div class="bh-ring" aria-hidden="true"><div class="bh-core"></div></div>
+                            <div class="bh-bars" aria-hidden="true"><span class="bh-bar" style="--k:0"></span><span class="bh-bar" style="--k:1"></span><span class="bh-bar" style="--k:2"></span><span class="bh-bar" style="--k:3"></span><span class="bh-bar" style="--k:4"></span></div>
+                        </a>
+                        <div class="work-body">
+                            <div class="work-top">
+                                <div class="work-id"><img src="./logo/black-hole-logo.svg" alt="" class="work-logo"><h3 class="work-name">Black Hole Player</h3></div>
+                                <span class="work-type">2026</span>
+                            </div>
+                            <p class="work-desc">Cross-platform spatial music player with kinetic synced lyrics, Liquid Glass UI, offline vaults, and Rust/Ed25519 native shells across Web/PWA, Windows, Android, and iOS.</p>
+                            <div class="work-foot">
+                                <div class="tech-chips">
+                                    <span class="tech-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/rust/rust-original.svg" class="ico-invert" alt="">Rust / WASM</span>
+                                    <span class="tech-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cloudflareworkers/cloudflareworkers-original.svg" alt="">Workers &amp; Swift</span>
+                                </div>
+                                <a href="https://blackholeplayer.netlify.app/" target="_blank" rel="noreferrer" class="work-link"><span>Launch</span><i data-lucide="arrow-up-right"></i></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="work-card col-6" data-category="studios">
+                        <a href="https://file-squeezer-studio.netlify.app/" target="_blank" rel="noreferrer" class="work-stage stage-filesqueeze" aria-label="Open FileSqueeze Studio">
+                            <span class="stage-idx">02</span>
                             <span class="stage-bg fs-rows" aria-hidden="true"></span>
                             <div class="fs-press" aria-hidden="true">
                                 <span class="fs-plate"></span>
@@ -1513,9 +1549,9 @@
                         </div>
                     </article>
 
-                    <article class="work-card col-6" data-category="studios">
+                    <article class="work-card col-4" data-category="studios">
                         <a href="https://qraft1.netlify.app/" target="_blank" rel="noreferrer" class="work-stage stage-qraft" aria-label="Open Qraft">
-                            <span class="stage-idx">02</span>
+                            <span class="stage-idx">03</span>
                             <svg class="stage-bg qr-field" viewBox="0 0 44 24" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
                             <img class="qr-logo" src="./logo/qraft-logo.svg" alt="Qraft logo">
                         </a>
@@ -1537,7 +1573,7 @@
 
                     <article class="work-card col-4" data-category="studios">
                         <a href="https://webpeek.netlify.app/" target="_blank" rel="noreferrer" class="work-stage stage-webpeek" aria-label="Open WebPeek">
-                            <span class="stage-idx">03</span>
+                            <span class="stage-idx">04</span>
                             <span class="wp-orb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span class="wp-flash"></span></span>
                             <span class="wp-title" aria-hidden="true">WebPeek</span>
                             <span class="wp-sub" aria-hidden="true">Preview unfamiliar URLs safely before opening them.</span>
@@ -1561,7 +1597,7 @@
 
                     <article class="work-card col-4" data-category="interactive">
                         <a href="https://gesturermbeta.netlify.app/" target="_blank" rel="noreferrer" class="work-stage stage-gesture" aria-label="Open Gesture Recognition Beta">
-                            <span class="stage-idx">04</span>
+                            <span class="stage-idx">05</span>
                             <span class="stage-bg gs-grid" aria-hidden="true"></span>
                             <span class="gs-live" aria-hidden="true"></span>
                             <svg viewBox="0 0 180 120" class="gs-svg" aria-hidden="true">
@@ -1591,7 +1627,7 @@
 
                     <article class="work-card col-4" data-category="academic">
                         <a href="https://stem-11-b-dashboard.netlify.app/" target="_blank" rel="noreferrer" class="work-stage stage-dashboard" aria-label="Open Dynamic STEM Dashboard">
-                            <span class="stage-idx">05</span>
+                            <span class="stage-idx">06</span>
                             <span class="db-rail" aria-hidden="true"></span>
                             <span class="db-title" aria-hidden="true">My Academic<br>Dashboard</span>
                             <span class="db-sub" aria-hidden="true">Palm Valley Multiple Intelligence School</span>
@@ -1615,7 +1651,7 @@
 
                     <article class="work-card col-4" data-category="academic">
                         <a href="https://research-gate-dev.netlify.app/?fbclid=IwY2xjawL7AVRleHRuA2FlbQIxMQABHopXD7HDsmWr29v_JmSrNPdpOO8-mWHedgD5VRBlRCMN-nWHUCSBmlwgq-Ds_aem_HMi5eN3JHS5AMzn75x76gw" target="_blank" rel="noreferrer" class="work-stage stage-research-hero" aria-label="Open Research Gate">
-                            <span class="stage-idx">06</span>
+                            <span class="stage-idx">07</span>
                             <svg class="rgh-constellation" viewBox="0 0 260 150" fill="none" aria-hidden="true"><path d="M24 28L76 52L44 118M236 30L188 58L222 124M76 52L188 58"/><circle style="--d:0" cx="24" cy="28" r="2.2"/><circle style="--d:1" cx="76" cy="52" r="2.4"/><circle style="--d:2" cx="44" cy="118" r="2"/><circle style="--d:3" cx="236" cy="30" r="2.2"/><circle style="--d:4" cx="188" cy="58" r="2.4"/><circle style="--d:5" cx="222" cy="124" r="2"/></svg>
                             <div class="rgh-lines" aria-hidden="true"><span class="rgh-line">Your Research</span><span class="rgh-line">Journey,</span><span class="rgh-accent"><span class="rgh-line">Simplified.</span><span class="rgh-underline"></span></span></div>
                         </a>
@@ -1637,7 +1673,7 @@
 
                     <article class="work-card col-4" data-category="academic">
                         <a href="https://pvmisproject.netlify.app/" target="_blank" rel="noreferrer" class="work-stage stage-pvmis" aria-label="Open PVMIS">
-                            <span class="stage-idx">07</span>
+                            <span class="stage-idx">08</span>
                             <img src="./photos/project three.jpg" alt="Palm Valley Multiple Intelligence School" onerror="this.onerror=null;this.src='./logo/pvmis-logo.svg';this.style.width='108px';this.style.height='108px';this.style.objectFit='contain';">
                             <span class="pv-bar" aria-hidden="true"></span>
                         </a>
@@ -2014,6 +2050,19 @@
     <script>
     document.addEventListener('DOMContentLoaded', () => {
         const THEMES = {
+            'blackhole': {
+                name: 'Black Hole', anim: 'blackHole',
+                colors: { accent: '#ff453a', navy: '#050508', lightNavy: '#120c10', slate300: '#f5f5f7', slate400: '#a1a1aa', slate500: '#6b6b76' },
+                portrait: {
+                    bg: 'radial-gradient(circle at 50% 34%, #4f1114 0%, #18070a 56%, #050508 100%)',
+                    halo: 'radial-gradient(circle at 50% 34%, rgba(255, 69, 58, 0.62) 0%, rgba(255, 107, 99, 0.2) 38%, transparent 68%)',
+                    filter: 'contrast(1.12) saturate(0.98) brightness(0.97)',
+                    rim: 'rgba(255, 69, 58, 0.56)',
+                    keyLight: 'linear-gradient(104deg, rgba(255, 69, 58, 0.68) 0%, transparent 30%, transparent 70%, rgba(255, 138, 128, 0.45) 100%)',
+                    rimBlend: 'soft-light',
+                    tint: 'radial-gradient(circle at 50% 30%, transparent 36%, rgba(255, 69, 58, 0.3) 100%)'
+                }
+            },
             'dark': {
                 name: 'Dark', anim: 'particles',
                 colors: { accent: '#00f5c3', navy: '#07070b', lightNavy: '#111118', slate300: '#f4f4f8', slate400: '#9a9cb0', slate500: '#616376' },
@@ -2195,7 +2244,7 @@
 
         const html = document.documentElement;
         let AppState = {
-            themeKey: 'dark',
+            themeKey: 'blackhole',
             fontName: 'Plus Jakarta Sans',
             brightness: 100,
             cursorTrail: false,
@@ -2353,6 +2402,7 @@
             function initMatrix() { const ctx = mc.getContext('2d'); mc.width = window.innerWidth; mc.height = window.innerHeight; const fs = 16, cols = Math.floor(mc.width / fs); return { ctx, canvas: mc, cols, drops: Array(cols).fill(1), fontSize: fs }; }
             const animations = {
                 particles: (three) => { const n = 3600, g = new THREE.BufferGeometry(), p = new Float32Array(n * 3); for (let i = 0; i < n * 3; i++) p[i] = (Math.random() - 0.5) * 20; g.setAttribute('position', new THREE.BufferAttribute(p, 3)); const pts = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.015, color: THEMES[AppState.themeKey].colors.accent, transparent: true, opacity: 0.72 })); three.scene.add(pts); return { update: (d) => { pts.rotation.y += d * 0.04; } }; },
+                blackHole: (three) => { const c = THEMES.blackhole.colors, sf = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ color: 0xd4d4d8, size: 0.045, transparent: true, opacity: 0.65 })), pos = new Float32Array(5000 * 3); for (let i = 0; i < 5000; i++) { pos[i * 3] = THREE.MathUtils.randFloatSpread(190); pos[i * 3 + 1] = THREE.MathUtils.randFloatSpread(190); pos[i * 3 + 2] = THREE.MathUtils.randFloatSpread(190); } sf.geometry.setAttribute('position', new THREE.BufferAttribute(pos, 3)); three.scene.add(sf); const bh = new THREE.Mesh(new THREE.SphereGeometry(1.08, 36, 36), new THREE.MeshBasicMaterial({ color: 0x030305 })); bh.position.z = -4.6; three.scene.add(bh); const dm = new THREE.ShaderMaterial({ uniforms: { time: { value: 1 }, color1: { value: new THREE.Color(c.accent) }, color2: { value: new THREE.Color('#ff8a65') } }, vertexShader: `varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`, fragmentShader: `uniform float time;uniform vec3 color1;uniform vec3 color2;varying vec2 vUv;void main(){float a=atan(vUv.y-0.5,vUv.x-0.5);float r=length(vUv-0.5);float s=(sin(a*12.0+time*2.2)*0.5+0.5)*0.35+0.65;s*=smoothstep(0.38,0.5,r);gl_FragColor=vec4(mix(color1,color2,s),s*0.92);}`, transparent: true, side: THREE.DoubleSide }); const d = new THREE.Mesh(new THREE.RingGeometry(1.24, 2.75, 72), dm); d.position.z = -4.6; d.rotation.x = -Math.PI / 2.25; three.scene.add(d); return { update: (dt, t) => { d.rotation.z += dt * 0.24; dm.uniforms.time.value = t; sf.rotation.y += dt * 0.012; } }; },
                 cosmicRift: (three) => { const c = THEMES.cosmicRift.colors, sf = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ color: c.slate400, size: 0.05 })), pos = new Float32Array(6000 * 3); for (let i = 0; i < 6000; i++) { pos[i * 3] = THREE.MathUtils.randFloatSpread(200); pos[i * 3 + 1] = THREE.MathUtils.randFloatSpread(200); pos[i * 3 + 2] = THREE.MathUtils.randFloatSpread(200); } sf.geometry.setAttribute('position', new THREE.BufferAttribute(pos, 3)); three.scene.add(sf); const bh = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 32), new THREE.MeshBasicMaterial({ color: 0 })); bh.position.z = -5; three.scene.add(bh); const dm = new THREE.ShaderMaterial({ uniforms: { time: { value: 1 }, color1: { value: new THREE.Color(c.accent) }, color2: { value: new THREE.Color(c.slate500) } }, vertexShader: `varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`, fragmentShader: `uniform float time;uniform vec3 color1;uniform vec3 color2;varying vec2 vUv;void main(){float a=atan(vUv.y-0.5,vUv.x-0.5);float r=length(vUv-0.5);float s=(sin(a*10.0+time*2.0)*0.5+0.5)*0.3+0.7;s*=smoothstep(0.4,0.5,r);gl_FragColor=vec4(mix(color1,color2,s),s);}`, transparent: true, side: THREE.DoubleSide }); const d = new THREE.Mesh(new THREE.RingGeometry(1.2, 2.5, 64), dm); d.position.z = -5; d.rotation.x = -Math.PI / 2.2; three.scene.add(d); return { update: (dt, t) => { d.rotation.z += dt * 0.2; dm.uniforms.time.value = t; sf.rotation.y += dt * 0.01; } }; },
                 firestone: (three) => { const n = 1200, g = new THREE.BufferGeometry(), p = new Float32Array(n * 3), data = Array.from({ length: n }, () => ({ v: new THREE.Vector3((Math.random() - 0.5) * 0.3, Math.random() * 1.5 + 0.5, (Math.random() - 0.5) * 0.3), life: 0, max: Math.random() * 4 + 1 })); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); const pts = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.1, color: THEMES.firestone.colors.accent, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.72 })); three.scene.add(pts); return { update: (d) => { const a = pts.geometry.attributes.position.array; for (let i = 0; i < n; i++) { data[i].life -= d; if (data[i].life <= 0) { a[i * 3] = Math.random() * 20 - 10; a[i * 3 + 1] = -10; a[i * 3 + 2] = Math.random() * 10 - 10; data[i].life = data[i].max; } a[i * 3] += data[i].v.x * d; a[i * 3 + 1] += data[i].v.y * d; a[i * 3 + 2] += data[i].v.z * d; } pts.geometry.attributes.position.needsUpdate = true; } }; },
                 moon: (three) => { const c = THEMES.moon.colors, sf = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ color: c.slate400, size: 0.7 })), pos = new Float32Array(5000 * 3); for (let i = 0; i < 5000; i++) { pos[i * 3] = THREE.MathUtils.randFloatSpread(2000); pos[i * 3 + 1] = THREE.MathUtils.randFloatSpread(2000); pos[i * 3 + 2] = THREE.MathUtils.randFloatSpread(2000); } sf.geometry.setAttribute('position', new THREE.BufferAttribute(pos, 3)); three.scene.add(sf); const m = new THREE.Mesh(new THREE.SphereGeometry(2, 48, 48), new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.9 })); three.scene.add(m); m.add(new THREE.PointLight(c.accent, 0.8, 100)); three.scene.add(new THREE.AmbientLight(c.lightNavy, 0.5)); three.camera.position.z = 10; return { update: (d, t) => { m.rotation.y = t * 0.05; } }; },
@@ -2575,7 +2625,7 @@
             DOM.animationToggle.checked = AppState.animation.running;
             DOM.animationSpeedSlider.value = AppState.animation.speed * 100;
             DOM.hideUIToggle.checked = AppState.hideUI; toggleUI(!AppState.hideUI);
-            applyTheme(AppState.themeKey || 'dark');
+            applyTheme(AppState.themeKey || 'blackhole');
             updateLocalClock(); setInterval(updateLocalClock, 30000);
             bindEvents(); setupFilters(); setupScrollSpy(); setupStages();
             if (window.lucide) lucide.createIcons();
