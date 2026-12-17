@@ -1,6 +1,14 @@
 {
   "music": [
     {
+      "title": "WE ON GO (Cinematic Version Slowed)",
+      "artist": "BIA",
+      "ytId": "EDHCOxdzV38",
+      "startSec": 13,
+      "endSec": 195,
+      "fadeSec": 4
+    },
+    {
       "title": "Coffee",
       "artist": "Miguel",
       "ytId": "9Z55sZ2oVY4"
